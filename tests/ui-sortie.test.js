@@ -22,9 +22,9 @@ test('détail du samedi matin : 22 noms triés, sans « (par … ) »', () => {
   assert.doesNotMatch(html, /\(par /);
   assert.match(html, /Inscrits <span>22 · ordre alphabétique<\/span>/);
   assert.match(html, /09:30/);
-  assert.match(html, /modifié par Ben/);
+  assert.match(html, /Heure modifiée par Ben/);
   assert.match(html, /inter-rocher\.gpx/);
-  assert.match(html, /M&#39;inscrire|M'inscrire/);
+  assert.match(html, /Je m'inscris/);
 });
 
 test('discussion : les 2 derniers messages et un lien vers les précédents', () => {
@@ -140,4 +140,56 @@ test('fiche : « Proposer une trace » (une ou plusieurs) seulement pour un insc
   assert.match(chezMarie, /data-proposer-trace/);
   const blocTrace = chezMarie.slice(chezMarie.indexOf('boucle-ben.gpx'), chezMarie.indexOf('carte-trace', chezMarie.indexOf('boucle-ben.gpx')));
   assert.doesNotMatch(blocTrace, /✕ Retirer/, 'Marie ne retire pas la trace de Ben');
+});
+
+test("ordre de la fiche : en-tête, inscrits, inscription, discussion, puis traces et actions du créateur", () => {
+  const { sortie, messages, personnes } = donnees('libre-etangs', '0600000003');
+  const html = renderSortie(sortie, messages, personnes, { partage: { texte: 'x' } });
+  const pos = (motif) => { const i = html.search(motif); assert.ok(i >= 0, String(motif)); return i; };
+  const ordre = [/<h1>/, /id="inscrits"/, /id="zone-inscription"/, /id="discussion"/, /Traces GPX/, /Partager sur WhatsApp/, /data-action="annuler"/].map(pos);
+  assert.deepEqual(ordre, [...ordre].sort((a, b) => a - b));
+});
+
+test("en-tête : nom et secteur sur une ligne, l'heure avec l'icône d'horloge et un tiret avant le lieu, les distances sur leur ligne", () => {
+  const { sortie, messages, personnes } = donnees('R:sm:2026-11-14:1');
+  const html = renderSortie(sortie, messages, personnes);
+  assert.ok(html.includes(`<h1>${sortie.titre}${sortie.lieu ? ` · ${sortie.lieu}` : ''}</h1>`));
+  assert.ok(html.includes(`<b>${sortie.heure}</b> — ${sortie.point_rdv}`));
+  assert.match(html, /class="ligne-info"><span class="ico"[^>]*>[\s\S]*?<\/span>\d+ km/);
+  assert.match(html, /✎ changer l'heure/);
+});
+
+test('compte famille : « Qui vient ? » en grandes cases (titulaire coché par défaut), bouton qui compte les personnes ; inscrits : un bandeau avec leurs noms', async () => {
+  const { libelleBoutonInscription } = await import('../site/sorties/js/ui/sortie.js');
+  const t = contexteTest();
+  const jeton = t.connecter('0611111111');
+  const id = 'R:sm:2026-11-21:1';
+  const vue = () => {
+    const cal = t.appel('calendrier', { jeton }).data;
+    return { sortie: cal.jours.flatMap((j) => j.sorties).find((s) => s.id === id), personnes: cal.personnes };
+  };
+  const avant = vue();
+  assert.equal(avant.personnes.length, 2);
+  const html = renderInscription(avant.sortie, avant.personnes);
+  assert.match(html, /Qui vient \?/);
+  assert.equal((html.match(/<label class="grande-case"><input type="checkbox" name="personne"/g) || []).length, 2);
+  assert.ok(html.includes(`<input type="checkbox" name="personne" value="${avant.personnes[0].id}" checked>`));
+  assert.match(html, /Je m'inscris : 1 personne</);
+  t.appel('inscription', { jeton, sortie_id: id, personne_ids: avant.personnes.map((p) => p.id), inscrit: true });
+  const apres = vue();
+  const bandeau = renderInscription(apres.sortie, apres.personnes);
+  assert.ok(bandeau.includes(`✓ ${apres.personnes[0].nom_affiche} et ${apres.personnes[1].nom_affiche} sont inscrits`));
+  assert.match(bandeau, /Modifier mon inscription/);
+  assert.match(renderInscription(apres.sortie, apres.personnes, { modifier: true }), /Enregistrer : 2 personnes/);
+  assert.equal(libelleBoutonInscription({ n: 0, deja: true, seul: false }), 'Me désinscrire');
+  assert.equal(libelleBoutonInscription({ n: 3, deja: false, seul: false }), "Je m'inscris : 3 personnes");
+  assert.equal(libelleBoutonInscription({ n: 1, deja: false, seul: true }), "Je m'inscris");
+});
+
+test("compte d'une personne, un départ : inscrit → bandeau « Vous êtes inscrit » et « Me désinscrire » discret", () => {
+  const { sortie, personnes } = donnees('R:sm:2026-11-14:1', '0600000003');
+  const inscrite = { ...sortie, inscrits: [...sortie.inscrits, { personne_id: personnes[0].id, nom_affiche: personnes[0].nom_affiche, a_moi: true }] };
+  const html = renderInscription(inscrite, personnes);
+  assert.match(html, /<div class="inscrit-ok"><b>✓ Vous êtes inscrit<\/b><\/div>/);
+  assert.match(html, /<button class="btn o bouton-discret" type="submit" name="choix" value="desinscrire">Me désinscrire<\/button>/);
 });

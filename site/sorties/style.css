@@ -489,3 +489,27 @@ body.avec-menu-bas .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
 .profil-tete h1 { margin: 0; font-size: 20px; }
 .profil .personnes { max-width: none; }
 .profil-affichage .choix { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+
+/* Fiche de sortie : en-tête lisible, inscription mise en avant (public peu familier du numérique). */
+.detail h1 { font-size: 17px; }
+.ligne-info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px; font-size: 17px; color: var(--txt); }
+.ligne-info .ico { display: inline-flex; color: var(--mut); flex: none; }
+.ligne-info b { font-weight: 800; }
+.ligne-info .lien-plus { font-size: 13.5px; }
+.detail .modifie { margin-top: 2px; }
+.inscrits-departs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 6px; }
+.inscrits-depart { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 8px; min-width: 0; }
+.inscrits-depart .sous-section { margin: 0; font-weight: 700; font-size: 13.5px; }
+.inscrits-depart .noms { grid-template-columns: 1fr; }
+#zone-inscription { margin-top: 14px; }
+.question { font-weight: 800; font-size: 16px; margin: 14px 0 6px; }
+.grande-case { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding: 12px 14px; min-height: 52px; background: var(--card); color: var(--txt);
+  border: 1px solid var(--line); border-radius: 12px; font-size: 17px; cursor: pointer; }
+.grande-case input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--acc); }
+.grande-case:has(input:checked) { border: 2px solid var(--acc); padding: 11px 13px; }
+.btn.gros-bouton { display: block; width: 100%; min-height: 58px; margin-top: 12px; font-size: 20px; font-weight: 800; border-radius: 14px; }
+.btn.bouton-discret { display: block; width: 100%; margin-top: 10px; font-size: 15px; }
+.inscrit-ok { background: #eaf3de; color: #27500a; border: 2px solid #97c459; border-radius: 14px; padding: 14px; text-align: center; font-size: 15px; }
+.inscrit-ok b { display: block; font-size: 19px; font-weight: 800; }
+.inscrit-ok span { display: block; margin-top: 4px; }
+#zone-inscription .lien-plus { display: block; margin: 10px auto 0; }

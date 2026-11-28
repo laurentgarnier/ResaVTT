@@ -130,19 +130,32 @@ Un bouton **🎨** dans l'en-tête permet à chacun de choisir, pour son apparei
 Une fois les essais faits, le club pourra garder une seule mise en page et un seul thème, ou laisser le choix à chacun.
 
 ### 4.4 Une sortie
-**Ce qui est affiché :**
-- le **titre** (par exemple « Samedi matin – Cool ») ;
-- l'heure et le **point de rendez-vous** ; pour une sortie récurrente à **plusieurs points de départ**, chaque départ avec son heure (« 📍 09:00 PDL · 09:30 Parking gare ») ;
-- le lieu ou le secteur de la sortie ;
-- le **kilométrage** et le **dénivelé** prévus ;
-- un badge **« Récurrente »** ou **« Proposée par Paul »** ;
-- les **traces GPX** proposées **[décidé]**. Pour chacune, l'appli affiche :
-  - le nom ;
-  - la **distance** et le **dénivelé positif cumulé**, calculés automatiquement à partir de la trace ;
-  - une **petite carte fixe, sans interaction**, qui montre le tracé. Sur téléphone, la trace tient sur une ligne et la carte s'ouvre au toucher ;
-  - un bouton « Télécharger » ;
-- la **liste complète des inscrits**, sur deux colonnes et par ordre alphabétique, pour faire l'appel au départ. Le nom de qui a fait l'inscription n'est pas affiché **[décidé]**. Un bouton **« M'inscrire »** ou **« Me désinscrire »**, avec un choix des personnes du compte ;
-- la **discussion** (voir 4.6), avec le nombre de messages.
+**Ce qui est affiché, dans cet ordre [décidé le 28/11/2026]** : l'essentiel, l'inscription, vient tout de suite après
+l'en-tête, pour des adhérents peu familiers du numérique.
+1. **En-tête** : le **titre** et le secteur sur une ligne (« Samedi matin · Vallon des Hiboux »), un badge
+   **« Récurrente »** ou **« Proposée par Paul »** ; puis **une ligne par départ**, en grand, avec une icône d'horloge,
+   l'heure en gras, un tiret et le point de rendez-vous (« 🕘 **09:00** — PDL ») et, pour une sortie récurrente,
+   « ✎ changer l'heure » (un ✎ par départ s'il y en a plusieurs) ; le kilométrage et le dénivelé sur leur ligne ;
+   la description.
+2. **La liste complète des inscrits**, par ordre alphabétique, pour faire l'appel au départ ; pour plusieurs départs,
+   une colonne par départ avec son nombre d'inscrits. Le nom de qui a fait l'inscription n'est pas affiché
+   **[décidé]**.
+3. **L'inscription** :
+   - pas encore inscrit : un **gros bouton rouge « Je m'inscris »** sur toute la largeur. Avec plusieurs départs,
+     la question « D'où partez-vous ? » (grands boutons ronds, le premier départ présélectionné) ; avec un compte
+     famille, « Qui vient ? » (grandes cases à cocher, le titulaire coché) et le bouton compte les personnes
+     (« Je m'inscris : 2 personnes ») ; les deux questions sont numérotées quand il y a les deux ;
+   - inscrit : un **bandeau vert** rappelle qui est inscrit (« ✓ Vous êtes inscrit », ou « ✓ Laurent et Léo sont
+     inscrits ») et le départ choisi. En dessous, un bouton discret : « Me désinscrire » (une personne, un départ)
+     ou « Modifier mon inscription », qui rouvre les questions telles qu'elles sont (décocher tout le monde =
+     se désinscrire ; « Ne rien changer » referme).
+4. **La discussion** (voir 4.6), avec le nombre de messages.
+5. **Les traces GPX [décidé]**. Pour chacune : le nom, la **distance** et le **dénivelé positif cumulé** (calculés à
+   partir de la trace), une **petite carte fixe** qui s'ouvre au toucher, « Télécharger ». Sans trace, seulement le
+   bouton « 🗺 Proposer une trace » pour les inscrits.
+6. Pour le créateur (ou un administrateur) : « 📲 Partager sur WhatsApp », « ✎ Modifier », « Annuler la sortie ».
+   Juste après la création, l'invitation à prévenir le club reste en haut de la fiche ; une sortie annulée affiche
+   son motif en haut.
 
 **Ouverture et clôture des inscriptions :**
 - On peut s'inscrire dès que la sortie existe et jusqu'à l'**heure du rendez-vous** **[choix du rédacteur]**.
