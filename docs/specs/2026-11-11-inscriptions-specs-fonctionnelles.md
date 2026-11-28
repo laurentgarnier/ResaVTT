@@ -147,7 +147,7 @@ l'en-tête, pour des adhérents peu familiers du numérique.
      famille, « Qui vient ? » (grandes cases à cocher, le titulaire coché) et le bouton compte les personnes
      (« Je m'inscris : 2 personnes ») ; les deux questions sont numérotées quand il y a les deux ;
    - inscrit : un **bandeau vert** rappelle qui est inscrit (« ✓ Vous êtes inscrit », ou « ✓ Laurent et Léo sont
-     inscrits ») et le départ choisi. En dessous, un bouton discret : « Me désinscrire » (une personne, un départ)
+     inscrits ») et le départ choisi. À côté, sur la même ligne (deux colonnes), un bouton discret : « Me désinscrire » (une personne, un départ)
      ou « Modifier mon inscription », qui rouvre les questions telles qu'elles sont (décocher tout le monde =
      se désinscrire ; « Ne rien changer » referme).
 4. **La discussion** (voir 4.6), avec le nombre de messages.

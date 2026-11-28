@@ -526,3 +526,9 @@ h1.titre-icone { display: flex; }
 .ligne-partage { display: flex; justify-content: flex-end; margin: 4px 0 2px; }
 .partage-petit { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; background: #25d366; color: #06301a;
   font-size: 13px; font-weight: 700; text-decoration: none; }
+/* Inscrit : bandeau vert à gauche, bouton (Me désinscrire / Modifier mon inscription) à droite, même hauteur. */
+.inscrit-ligne { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px; align-items: stretch; }
+.inscrit-ligne .inscrit-ok { display: flex; flex-direction: column; justify-content: center; padding: 10px 8px; }
+.inscrit-ligne .inscrit-ok b { font-size: 17px; }
+.inscrit-ligne form { display: flex; margin: 0; }
+.inscrit-ligne .bouton-discret { margin: 0; height: 100%; min-height: 58px; white-space: normal; line-height: 1.25; }

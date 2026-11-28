@@ -102,7 +102,7 @@ export function renderInscription(sortie, personnes, { modifier = false } = {}) 
     const bouton = seul && departs.length < 2
       ? `<form id="form-inscription" data-inscrit="1"><input type="hidden" name="personne" value="${echapper(personnes[0] ? personnes[0].id : '')}"><button class="btn o bouton-discret" type="submit" name="choix" value="desinscrire">Me désinscrire</button></form>`
       : '<button type="button" class="btn o bouton-discret" data-action="modifier-inscription">Modifier mon inscription</button>';
-    return bandeauInscrit(sortie, personnes, inscrites) + bouton;
+    return `<div class="inscrit-ligne">${bandeauInscrit(sortie, personnes, inscrites)}${bouton}</div>`;
   }
   const deuxQuestions = departs.length > 1 && !seul;
   const titre = (n, texte) => `<div class="question">${deuxQuestions ? `${n}. ` : ''}${texte}</div>`;

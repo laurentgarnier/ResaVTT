@@ -199,3 +199,9 @@ test("compte d'une personne, un départ : inscrit → bandeau « Vous êtes insc
   assert.match(html, /<div class="inscrit-ok"><b>✓ Vous êtes inscrit<\/b><\/div>/);
   assert.match(html, /<button class="btn o bouton-discret" type="submit" name="choix" value="desinscrire">Me désinscrire<\/button>/);
 });
+
+test('inscrit : le bandeau « Vous êtes inscrit » et le bouton à côté, sur une même ligne en deux colonnes', () => {
+  const { sortie, personnes } = donnees('R:sm:2026-11-14:1', '0600000003');
+  const inscrite = { ...sortie, inscrits: [...sortie.inscrits, { personne_id: personnes[0].id, nom_affiche: personnes[0].nom_affiche, a_moi: true }] };
+  assert.match(renderInscription(inscrite, personnes), /^<div class="inscrit-ligne"><div class="inscrit-ok">[\s\S]*<\/div><form id="form-inscription"[\s\S]*Me désinscrire<\/button><\/form><\/div>$/);
+});
