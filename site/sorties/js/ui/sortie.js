@@ -153,14 +153,14 @@ export function renderInscrits(sortie) {
   }).join('')}</div>`;
 }
 
-// Sortie libre, pour qui peut la modifier (son créateur, ou un admin) : la faire connaître sur WhatsApp.
-// nouvelle : juste après la création, l'encart invite à prévenir le club.
+// Sortie libre, pour qui peut la modifier (son créateur, ou un admin) : la faire connaître sur WhatsApp, par un petit
+// bouton sur sa ligne sous le badge « Proposée par … ». nouvelle : juste après la création, l'encart invite à prévenir le club.
 function renderPartage(sortie, partage, nouvelle) {
   if (!partage || sortie.type !== 'libre' || !sortie.peut_modifier || sortie.statut === 'annulee') return '';
   const bouton = `<a class="btn whatsapp" href="${echapper(lienWhatsApp(partage.texte))}" target="_blank" rel="noopener">📲 Partager sur WhatsApp</a>`;
   return nouvelle
     ? `<div class="encart partage"><b>Prévenir le club</b><br>Le message est prêt, avec la météo et le lien d'inscription : choisissez le groupe du club dans WhatsApp, puis Envoyer.${bouton}</div>`
-    : `<div class="partage">${bouton}</div>`;
+    : `<div class="ligne-partage"><a class="partage-petit" href="${echapper(lienWhatsApp(partage.texte))}" target="_blank" rel="noopener">📲 Partager sur WhatsApp</a></div>`;
 }
 
 // Sa propre sortie libre, une fois annulée : prévenir le club sur WhatsApp. Pas pour l'admin qui annule la sortie
@@ -198,6 +198,7 @@ export function renderSortie(sortie, messages, personnes, { tousMessages = false
   return `<article class="detail">
     <a class="retour" href="#/jour/${sortie.date}">‹ ${echapper(libelleJour(sortie.date))}</a>
     <div class="srow"><h1>${echapper(sortie.titre)}${sortie.lieu ? ` · ${echapper(sortie.lieu)}` : ''}</h1>${badgeSortie(sortie)}</div>
+    ${nouvelle ? '' : renderPartage(sortie, partage, false)}
     ${lignesDeparts(sortie, annulee)}
     ${sortie.modifie_par && sortie.type === 'recurrente' ? `<div class="meta modifie">Heure modifiée par ${echapper(sortie.modifie_par)}</div>` : ''}
     ${distances ? ligneInfo(ICONE_PARCOURS, distances) : ''}
@@ -209,7 +210,6 @@ export function renderSortie(sortie, messages, personnes, { tousMessages = false
     <div id="zone-inscription">${renderInscription(sortie, personnes)}</div>
     <div class="discussion" id="discussion">${renderDiscussion(messages, tousMessages)}</div>
     ${renderTraces(sortie)}
-    ${nouvelle ? '' : renderPartage(sortie, partage, false)}
     ${sortie.peut_modifier && !annulee ? `<div class="actions"><a class="btn o" href="#/modifier/${encodeURIComponent(sortie.id)}">✎ Modifier</a><button class="btn d" data-action="annuler">Annuler la sortie</button></div>` : ''}
   </article>`;
 }

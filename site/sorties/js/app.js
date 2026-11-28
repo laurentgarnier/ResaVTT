@@ -294,7 +294,7 @@ async function afficherSortie(racine, id) {
   });
   brancherSortie(racine, actions, sortie);
   window.scrollTo(0, 0);
-  const bouton = sortie.statut === 'annulee' ? null : racine.querySelector('a.btn.whatsapp');
+  const bouton = sortie.statut === 'annulee' ? null : racine.querySelector('a.partage-petit, .encart.partage a.btn.whatsapp');
   if (bouton) {
     meteoCourante().then((m) => {
       const plage = m.parDate && m.parDate[sortie.date] ? m.parDate[sortie.date][creneauDe(sortie.heure)] : null;

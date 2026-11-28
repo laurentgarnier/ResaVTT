@@ -69,7 +69,10 @@ test('sortie libre, vue par son créateur : bouton « Partager sur WhatsApp » a
   const { sortie, messages, personnes } = donnees('libre-etangs', '0600000003'); // Ludo, créateur
   const partage = { texte: '🚵 Nouvelle sortie : Boucle des étangs\n👉 lien' };
   const html = renderSortie(sortie, messages, personnes, { partage });
-  assert.match(html, /<a class="btn whatsapp" href="https:\/\/wa\.me\/\?text=Nouvelle%20sortie[^"]*" target="_blank" rel="noopener">📲 Partager sur WhatsApp<\/a>/);
+  // Petit bouton sur sa ligne, juste sous le badge « Proposée par … », avant les départs.
+  assert.match(html, /<span class="badge[^"]*">Proposée par Ludo<\/span><\/div>\s*<div class="ligne-partage"><a class="partage-petit" href="https:\/\/wa\.me\/\?text=Nouvelle%20sortie[^"]*" target="_blank" rel="noopener">📲 Partager sur WhatsApp<\/a><\/div>/);
+  assert.ok(html.indexOf('ligne-partage') < html.indexOf('class="ligne-info"'));
+  assert.doesNotMatch(html, /class="btn whatsapp"/);
   assert.doesNotMatch(html, /Prévenir le club/);
   assert.match(renderSortie(sortie, messages, personnes, { partage, nouvelle: true }), /Prévenir le club[\s\S]*📲 Partager sur WhatsApp/);
 });
@@ -145,11 +148,11 @@ test('fiche : « Proposer une trace » (une ou plusieurs) seulement pour un insc
   assert.doesNotMatch(blocTrace, /✕ Retirer/, 'Marie ne retire pas la trace de Ben');
 });
 
-test("ordre de la fiche : en-tête, inscrits, inscription, discussion, puis traces et actions du créateur", () => {
+test("ordre de la fiche : en-tête (avec le partage WhatsApp du créateur), inscrits, inscription, discussion, traces, puis Modifier / Annuler", () => {
   const { sortie, messages, personnes } = donnees('libre-etangs', '0600000003');
   const html = renderSortie(sortie, messages, personnes, { partage: { texte: 'x' } });
   const pos = (motif) => { const i = html.search(motif); assert.ok(i >= 0, String(motif)); return i; };
-  const ordre = [/<h1>/, /id="inscrits"/, /id="zone-inscription"/, /id="discussion"/, /Traces GPX/, /Partager sur WhatsApp/, /data-action="annuler"/].map(pos);
+  const ordre = [/<h1>/, /Partager sur WhatsApp/, /id="inscrits"/, /id="zone-inscription"/, /id="discussion"/, /Traces GPX/, /data-action="annuler"/].map(pos);
   assert.deepEqual(ordre, [...ordre].sort((a, b) => a - b));
 });
 

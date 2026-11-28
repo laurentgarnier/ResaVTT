@@ -523,3 +523,6 @@ body.avec-menu-bas .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
 .chip-remorque { display: inline-flex; align-items: center; gap: 4px; }
 .chip-remorque svg { width: 18px; height: 18px; }
 h1.titre-icone { display: flex; }
+.ligne-partage { display: flex; justify-content: flex-end; margin: 4px 0 2px; }
+.partage-petit { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; background: #25d366; color: #06301a;
+  font-size: 13px; font-weight: 700; text-decoration: none; }

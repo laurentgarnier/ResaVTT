@@ -133,7 +133,8 @@ Une fois les essais faits, le club pourra garder une seule mise en page et un se
 **Ce qui est affiché, dans cet ordre [décidé le 28/11/2026]** : l'essentiel, l'inscription, vient tout de suite après
 l'en-tête, pour des adhérents peu familiers du numérique.
 1. **En-tête** : le **titre** et le secteur sur une ligne (« Samedi matin · Vallon des Hiboux »), un badge
-   **« Récurrente »** ou **« Proposée par Paul »** ; puis **une ligne par départ**, en grand, avec une icône d'horloge,
+   **« Récurrente »** ou **« Proposée par Paul »** ; pour le créateur d'une sortie libre (ou un administrateur), juste
+   en dessous, sur sa ligne, un petit bouton vert « 📲 Partager sur WhatsApp » (message prêt, avec la météo) ; puis **une ligne par départ**, en grand, avec une icône d'horloge,
    l'heure en gras, un tiret et le point de rendez-vous (« 🕘 **09:00** — PDL ») et, pour une sortie récurrente,
    « ✎ changer l'heure » (un ✎ par départ s'il y en a plusieurs) ; le kilométrage et le dénivelé sur leur ligne ;
    la description.
@@ -156,7 +157,7 @@ l'en-tête, pour des adhérents peu familiers du numérique.
    fixe sous toute la largeur, puis « ▾ Masquer »), « ⬇ Télécharger » et, pour son auteur, le créateur ou un
    administrateur, « ✕ Retirer » en rouge (avec confirmation). Puis le bouton « 🗺 Proposer une trace » pour les
    inscrits.
-6. Pour le créateur (ou un administrateur) : « 📲 Partager sur WhatsApp », « ✎ Modifier », « Annuler la sortie ».
+6. Pour le créateur (ou un administrateur) : « ✎ Modifier », « Annuler la sortie ».
    Juste après la création, l'invitation à prévenir le club reste en haut de la fiche ; une sortie annulée affiche
    son motif en haut.
 
