@@ -318,8 +318,8 @@ Le club prête sa remorque à vélos. L'administrateur ouvre ou ferme la page (P
 
 ### 4.11 Menu du bas et page Profil **[décidé]**
 Sur tous les fronts (démo GitHub, site Cloudflare de test et de prod) ; une option de `config.js` permet de revenir au bandeau d’origine :
-- **Barre de menu fixe en bas** de l'écran : « Sorties » avec un vélo dessiné au trait (calendrier), « 🚚 Remorque » si la page est ouverte (avec
-  la pastille des demandes en attente pour un gestionnaire), « ⚙ Admin » pour un administrateur ; à droite, les
+- **Barre de menu fixe en bas** de l'écran : « Sorties » (vélo dessiné au trait), « Remorque » (remorque porte-VTT dessinée) si la page est ouverte (avec
+  la pastille des demandes en attente pour un gestionnaire), « Admin » (engrenage) pour un administrateur ; à droite, les
   **initiales** de l'adhérent dans une pastille de couleur, qui ouvrent sa page Profil. L'entrée de l'écran affiché est
   soulignée.
 - **Le bandeau du haut** ne garde que le logo et le nom de l'association : les boutons Affichage, Personnes, Admin et

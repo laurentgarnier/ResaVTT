@@ -10,6 +10,7 @@ import { lienWhatsApp } from './logique/modeles.js';
 import { surveillerMisesAJour } from './maj-appli.js';
 import { lireAffichage, enregistrerAffichage, renderSelecteurAffichage, choixAffichage, THEMES } from './ui/affichage.js';
 import { renderMenuBas, renderProfil, renderBlocAffichage } from './ui/profil.js';
+import { ICONE_REMORQUE_PETITE } from './logique/icones.js';
 import { renderSortie, brancherSortie, arreterDiscussion } from './ui/sortie.js';
 import { chargerMeteo, meteoParDate, heuresDuJour } from './ui/meteo-vue.js';
 import { valeursParDefaut, sortiesMemeCreneau, renderFormulaire, brancherFormulaire, renderPersonnes, brancherPersonnes } from './ui/formulaire.js';
@@ -136,7 +137,7 @@ const actions = {
 function boutonRemorque(r) {
   if (!r || !r.active) return '';
   const pastille = r.attente ? `<span class="pastille-attente" aria-label="${r.attente} demande${r.attente > 1 ? 's' : ''} en attente">${r.attente}</span>` : '';
-  return `<a class="chip chip-remorque" href="#/remorque">🚚<span class="optionnel"> Remorque</span>${pastille}</a>`;
+  return `<a class="chip chip-remorque" href="#/remorque">${ICONE_REMORQUE_PETITE}<span class="optionnel"> Remorque</span>${pastille}</a>`;
 }
 
 function afficherMenuBas() {

@@ -518,3 +518,8 @@ body.avec-menu-bas .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
 .trace-boutons button.retirer { color: var(--red); border-color: var(--red); background: transparent; }
 .trace .carte-trace { grid-column: 1 / -1; }
 .menu-icone .icone-velo { display: block; }
+.menu-icone svg, .titre-icone svg { display: block; }
+.titre-icone { display: inline-flex; align-items: center; gap: 8px; }
+.chip-remorque { display: inline-flex; align-items: center; gap: 4px; }
+.chip-remorque svg { width: 18px; height: 18px; }
+h1.titre-icone { display: flex; }
