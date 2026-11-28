@@ -150,9 +150,12 @@ l'en-tête, pour des adhérents peu familiers du numérique.
      ou « Modifier mon inscription », qui rouvre les questions telles qu'elles sont (décocher tout le monde =
      se désinscrire ; « Ne rien changer » referme).
 4. **La discussion** (voir 4.6), avec le nombre de messages.
-5. **Les traces GPX [décidé]**. Pour chacune : le nom, la **distance** et le **dénivelé positif cumulé** (calculés à
-   partir de la trace), une **petite carte fixe** qui s'ouvre au toucher, « Télécharger ». Sans trace, seulement le
-   bouton « 🗺 Proposer une trace » pour les inscrits.
+5. **Les traces GPX [décidé]**, une carte par trace sur deux colonnes : à gauche le nom, qui l'a proposée
+   (« Proposée par Ben », « Proposée par vous », « Trace de la récurrence ») et la **distance** et le **dénivelé
+   positif cumulé** (calculés à partir de la trace) ; à droite les boutons empilés « ▸ Voir » (ouvre la petite carte
+   fixe sous toute la largeur, puis « ▾ Masquer »), « ⬇ Télécharger » et, pour son auteur, le créateur ou un
+   administrateur, « ✕ Retirer » en rouge (avec confirmation). Puis le bouton « 🗺 Proposer une trace » pour les
+   inscrits.
 6. Pour le créateur (ou un administrateur) : « 📲 Partager sur WhatsApp », « ✎ Modifier », « Annuler la sortie ».
    Juste après la création, l'invitation à prévenir le club reste en haut de la fiche ; une sortie annulée affiche
    son motif en haut.
@@ -315,7 +318,7 @@ Le club prête sa remorque à vélos. L'administrateur ouvre ou ferme la page (P
 
 ### 4.11 Menu du bas et page Profil **[décidé]**
 Sur tous les fronts (démo GitHub, site Cloudflare de test et de prod) ; une option de `config.js` permet de revenir au bandeau d’origine :
-- **Barre de menu fixe en bas** de l'écran : « 🚵 Sorties » (calendrier), « 🚚 Remorque » si la page est ouverte (avec
+- **Barre de menu fixe en bas** de l'écran : « Sorties » avec un vélo dessiné au trait (calendrier), « 🚚 Remorque » si la page est ouverte (avec
   la pastille des demandes en attente pour un gestionnaire), « ⚙ Admin » pour un administrateur ; à droite, les
   **initiales** de l'adhérent dans une pastille de couleur, qui ouvrent sa page Profil. L'entrée de l'écran affiché est
   soulignée.

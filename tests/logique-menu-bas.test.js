@@ -31,3 +31,10 @@ test('entrée active selon l\'écran affiché', () => {
   assert.equal(entreeActive('#/profil'), 'profil');
   assert.equal(entreeActive('#/personnes'), 'profil');
 });
+
+test('menu : l\'entrée Sorties a une icône de vélo dessinée (plus lisible que l\'emoji)', async () => {
+  const { renderMenuBas } = await import('../site/sorties/js/ui/profil.js');
+  const html = renderMenuBas({ moi: { nom: 'Marie Durand' }, est_admin: false, remorque: { active: false } }, '#/');
+  assert.match(html, /<a href="#\/" aria-current="page" class="on"><span class="menu-icone" aria-hidden="true"><svg[^>]*class="icone-velo"/);
+  assert.doesNotMatch(html, /🚵/);
+});

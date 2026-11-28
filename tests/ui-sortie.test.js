@@ -135,9 +135,12 @@ test('fiche : « Proposer une trace » (une ou plusieurs) seulement pour un insc
   t.appel('trace_ajouter', { jeton: ben, sortie_id: id, nom_fichier: 'boucle-ben.gpx', contenu: gpx, km: '20', dplus: '300' });
   const chezBen = vue(ben);
   assert.match(chezBen, /<label class="btn o proposer-trace">🗺 Proposer une trace<input type="file" accept="\.gpx,application\/gpx\+xml" multiple hidden data-proposer-trace><\/label>/);
-  assert.match(chezBen, /boucle-ben\.gpx[\s\S]*?Proposée par Ben[\s\S]*?✕ Retirer/);
+  assert.match(chezBen, /boucle-ben\.gpx[\s\S]*?Proposée par vous[\s\S]*?✕ Retirer/);
   const chezMarie = vue(marie);
   assert.match(chezMarie, /data-proposer-trace/);
+  // Deux colonnes : à gauche nom, auteur, distances ; à droite les boutons empilés.
+  assert.match(chezMarie, /<div class="trace" data-trace="[^"]+"><div class="trace-infos"><div class="trace-nom">boucle-ben\.gpx<\/div><div class="meta">Proposée par Ben<\/div><div class="trace-chiffres">20 km · 300 m D\+<\/div><\/div><div class="trace-boutons"><button data-carte="[^"]+">▸ Voir<\/button><button data-telecharger="[^"]+">⬇ Télécharger<\/button><\/div>/);
+  assert.match(chezMarie, /Traces GPX <span>2<\/span>/, 'la trace de la récurrence et celle de Ben');
   const blocTrace = chezMarie.slice(chezMarie.indexOf('boucle-ben.gpx'), chezMarie.indexOf('carte-trace', chezMarie.indexOf('boucle-ben.gpx')));
   assert.doesNotMatch(blocTrace, /✕ Retirer/, 'Marie ne retire pas la trace de Ben');
 });

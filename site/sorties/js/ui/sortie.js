@@ -47,16 +47,19 @@ function peutProposerTrace(sortie) {
   return sortie.statut !== 'annulee' && (sortie.peut_modifier || sortie.inscrits.some((i) => i.a_moi));
 }
 
+// Une trace par carte, en deux colonnes : à gauche le nom, qui l'a proposée et les distances ; à droite les boutons
+// empilés (Voir, Télécharger, et Retirer pour son auteur, le créateur de la sortie ou un administrateur).
+function auteurTrace(t) {
+  if (t.a_moi) return 'Proposée par vous';
+  return t.ajoute_par_nom ? `Proposée par ${echapper(t.ajoute_par_nom)}` : 'Trace de la récurrence';
+}
+
 function renderTraces(sortie) {
   const proposer = peutProposerTrace(sortie);
   if (!sortie.traces.length && !proposer) return '';
-  return `<div class="section">🗺 Traces GPX</div>${sortie.traces.map((t) => `
-    <div class="trace" data-trace="${echapper(t.id)}">
-      <div class="srow"><span>${echapper(t.nom_fichier)}</span><span>${t.km ? `${echapper(t.km)} km` : ''}${t.dplus ? ` · ⛰ ${echapper(t.dplus)} m D+` : ''}</span></div>
-      ${t.ajoute_par_nom ? `<div class="meta">Proposée par ${echapper(t.ajoute_par_nom)}</div>` : ''}
-      <div class="actions-trace"><button data-carte="${echapper(t.id)}">▸ Voir la carte</button><button data-telecharger="${echapper(t.id)}">⬇ Télécharger</button>${sortie.peut_modifier || t.a_moi ? `<button data-supprimer-trace="${echapper(t.id)}">✕ Retirer</button>` : ''}</div>
-      <div class="carte-trace" hidden></div>
-    </div>`).join('')}${proposer ? `
+  const chiffres = (t) => [t.km && `${echapper(t.km)} km`, t.dplus && `${echapper(t.dplus)} m D+`].filter(Boolean).join(' · ');
+  return `<div class="section">🗺 Traces GPX${sortie.traces.length ? ` <span>${sortie.traces.length}</span>` : ''}</div>${sortie.traces.map((t) => `
+    <div class="trace" data-trace="${echapper(t.id)}"><div class="trace-infos"><div class="trace-nom">${echapper(t.nom_fichier)}</div><div class="meta">${auteurTrace(t)}</div>${chiffres(t) ? `<div class="trace-chiffres">${chiffres(t)}</div>` : ''}</div><div class="trace-boutons"><button data-carte="${echapper(t.id)}">▸ Voir</button><button data-telecharger="${echapper(t.id)}">⬇ Télécharger</button>${sortie.peut_modifier || t.a_moi ? `<button class="retirer" data-supprimer-trace="${echapper(t.id)}">✕ Retirer</button>` : ''}</div><div class="carte-trace" hidden></div></div>`).join('')}${proposer ? `
     <label class="btn o proposer-trace">🗺 Proposer une trace<input type="file" accept=".gpx,application/gpx+xml" multiple hidden data-proposer-trace></label>
     <p class="avertissement">⚠ Évitez les traces qui partent de votre domicile.</p>` : ''}`;
 }
@@ -316,9 +319,9 @@ export function brancherSortie(racine, actions, sortie) {
       }
       if (cible.dataset.carte) {
         const boite = cible.closest('.trace').querySelector('.carte-trace');
-        if (!boite.hidden) { boite.hidden = true; cible.textContent = '▸ Voir la carte'; return; }
+        if (!boite.hidden) { boite.hidden = true; cible.textContent = '▸ Voir'; return; }
         boite.hidden = false;
-        cible.textContent = '▾ Masquer la carte';
+        cible.textContent = '▾ Masquer';
         if (!boite.dataset.chargee) {
           const t = await actions.appeler('trace_lire', { trace_id: cible.dataset.carte });
           afficherCarte(boite, lirePoints(t.contenu));
