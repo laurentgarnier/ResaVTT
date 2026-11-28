@@ -17,7 +17,7 @@ import { creneau as creneauDe } from './logique/dates.js';
 import { renderAdmin, renderCode, brancherAdmin, brancherCode } from './ui/admin.js';
 import { renderRemorque, brancherRemorque } from './ui/remorque.js';
 import { renderEncartInstallation, plateformeDepuis } from './ui/installation.js';
-import { reaffichageAutomatiquePermis, destinationApresConnexion, doitRelireCalendrier, calendrierAChange, INTERVALLE_CALENDRIER_MS, destinationLienCourt } from './ui/navigation.js';
+import { reaffichageAutomatiquePermis, destinationApresConnexion, doitRelireCalendrier, calendrierAChange, INTERVALLE_CALENDRIER_MS, destinationLienCourt, vueDuCalendrier } from './ui/navigation.js';
 import { creerAttente } from './ui/attente.js';
 import { enregistrerCalendrier, lireCalendrierEnCache, oublierCalendrier } from './cache-calendrier.js';
 import { aujourdhuiLocal } from './logique/dates.js';
@@ -232,16 +232,19 @@ function afficherVariante(racine, date, meteo) {
   }
 }
 
-async function afficherCalendrier(racine) {
+// Logo (#/) et retour depuis une sortie ou un formulaire (#/jour/<date>) : même présentation ; date = jour à montrer.
+async function afficherCalendrier(racine, date = null) {
   const meteo = await meteoCourante();
-  if (affichage.disposition !== 'classique') {
-    afficherVariante(racine, etat.cal.aujourdhui, meteo);
-  } else if (window.matchMedia(ECRAN_LARGE).matches) {
-    racine.innerHTML = renderGrille(etat.cal, meteo.parDate, (d) => heuresDuJour(meteo.hourly, d));
-  } else {
-    afficherJour(racine, premierJourUtile(), meteo);
-  }
+  const v = vueDuCalendrier({ disposition: affichage.disposition, ecranLarge: window.matchMedia(ECRAN_LARGE).matches, date });
+  if (v.vue === 'variante') afficherVariante(racine, date || etat.cal.aujourdhui, meteo);
+  else if (v.vue === 'grille') racine.innerHTML = renderGrille(etat.cal, meteo.parDate, (d) => heuresDuJour(meteo.hourly, d));
+  else afficherJour(racine, date || premierJourUtile(), meteo);
   afficherEncartInstallation(racine);
+  // L'encart d'installation, ajouté en tête, a décalé la page : on revient sur le jour visé.
+  if (date && date !== etat.cal.aujourdhui && v.vue !== 'jour' && affichage.disposition !== 'frise') {
+    const cible = racine.querySelector(`#jour-${date}, [data-date="${date}"]`);
+    if (cible) cible.scrollIntoView({ block: 'start' });
+  }
 }
 
 // Installation : l'invite Android est conservée pour un bouton « Installer l'appli ».
@@ -269,7 +272,6 @@ function afficherEncartInstallation(racine) {
 }
 
 function afficherJour(racine, date, meteo) {
-  if (affichage.disposition !== 'classique') return afficherVariante(racine, date, meteo);
   racine.innerHTML = renderJour(etat.cal, date, meteo.parDate, heuresDuJour(meteo.hourly, date));
   const onglet = racine.querySelector('.onglet.on');
   if (onglet) onglet.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -407,7 +409,7 @@ const ROUTES = [
   { motif: /^#\/personnes$/, afficher: (racine) => afficherPersonnes(racine) },
   { motif: /^#\/profil$/, afficher: (racine) => afficherProfil(racine) },
   { motif: /^#\/$/, afficher: (racine) => afficherCalendrier(racine) },
-  { motif: /^#\/jour\/(\d{4}-\d{2}-\d{2})$/, afficher: async (racine, m) => afficherJour(racine, m[1], await meteoCourante()) },
+  { motif: /^#\/jour\/(\d{4}-\d{2}-\d{2})$/, afficher: (racine, m) => afficherCalendrier(racine, m[1]) },
   { motif: /^#\/sortie\/(.+)$/, afficher: (racine, m) => afficherSortie(racine, decodeURIComponent(m[1])) },
   // Lien court des messages : remplacé dans l'historique par l'adresse de la fiche.
   {
