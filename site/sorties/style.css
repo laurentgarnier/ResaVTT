@@ -532,3 +532,12 @@ h1.titre-icone { display: flex; }
 .inscrit-ligne .inscrit-ok b { font-size: 17px; }
 .inscrit-ligne form { display: flex; margin: 0; }
 .inscrit-ligne .bouton-discret { margin: 0; height: 100%; min-height: 58px; white-space: normal; line-height: 1.25; }
+
+/* Bloc « Départs » des formulaires (sortie libre, récurrence) : une ligne heure + lieu par départ. */
+.bloc-departs { margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card2); }
+.bloc-departs-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.bloc-departs-titre span { color: var(--mut); font-size: 12.5px; }
+.ligne-depart { display: grid; grid-template-columns: 116px minmax(0, 1fr) 38px; gap: 6px; align-items: center; margin-bottom: 6px; }
+.ligne-depart input { margin: 0; min-width: 0; }
+.retirer-depart { height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--mut); font-size: 15px; cursor: pointer; }
+.ajouter-depart { display: block; width: 100%; padding: 9px; border-radius: 9px; border: 1px dashed var(--acc); background: transparent; color: var(--acc-txt); font: inherit; font-weight: 700; cursor: pointer; }

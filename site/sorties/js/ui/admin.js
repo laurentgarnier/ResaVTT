@@ -1,6 +1,8 @@
 // Page d'administration : code par email, récurrences, fermetures, rappels, paramètres, messages et envois.
 import { renderStatsRemorque } from './remorque.js';
 import { echapper } from '../logique/html.js';
+import { renderBlocDeparts, brancherBlocDeparts, lireBlocDeparts } from './departs-formulaire.js';
+import { departsDe } from '../logique/departs.js';
 import { libelleDeparts } from '../logique/departs.js';
 import { aujourdhuiLocal } from '../logique/dates.js';
 import { MODELES_DEFAUT, REPERES, SENS_REPERES } from '../logique/modeles.js';
@@ -88,12 +90,8 @@ function formulaireRegle(regle, sorties, d = {}) {
   return `<form class="bloc" id="form-regle" data-id="${echapper(regle ? regle.id : '')}">
     <h3>${regle ? `✎ Modifier « ${echapper(regle.nom)} »` : '+ Nouvelle récurrence'}</h3>
     <label>Nom</label><input name="nom" value="${echapper(r.nom)}" required maxlength="60" placeholder="Mardi soir">
-    <div class="ligne2">
-      <div><label>Jour</label><select name="jour">${optionsJours(r.jour)}</select></div>
-      <div><label>Heure du premier départ</label><input name="heure" type="time" value="${echapper(r.heure)}" required></div>
-    </div>
-    <label>Point de rendez-vous du premier départ</label><input name="point_rdv" value="${echapper(r.point_rdv)}" maxlength="120">
-    <label for="autres_departs">Autres points de départ (un par ligne : heure puis lieu, ex. « 09:30 Parking gare »)</label><textarea id="autres_departs" name="autres_departs" rows="2" placeholder="Vide : un seul départ">${echapper(r.autres_departs || '')}</textarea>
+    <label>Jour</label><select name="jour">${optionsJours(r.jour)}</select>
+    ${renderBlocDeparts(departsDe(r))}
     <div class="ligne2">
       <div><label>Fréquence</label><select name="frequence_semaines">${[1, 2, 3, 4].map((n) => `<option value="${n}"${String(n) === String(r.frequence_semaines) ? ' selected' : ''}>${frequence(n)}</option>`).join('')}</select></div>
       <div><label>À partir du</label><input name="date_depart" type="date" value="${echapper(r.date_depart)}" required></div>
@@ -328,6 +326,7 @@ function titresVersSorties(regleId, texte, existantes) {
 }
 
 export function brancherAdmin(racine, actions, d, reafficher) {
+  brancherBlocDeparts(racine); // écran d'une récurrence : ajouter ou retirer un départ
   // retour : écran à rouvrir après l'enregistrement (la liste, après l'écran d'une récurrence).
   const enregistrer = async (donnees, message, retour) => {
     try {
@@ -387,7 +386,7 @@ export function brancherAdmin(racine, actions, d, reafficher) {
     const f = ev.target;
     if (f.id === 'form-regle') {
       const id = f.dataset.id;
-      const regle = { nom: f.nom.value, jour: f.jour.value, heure: f.heure.value, point_rdv: f.point_rdv.value, autres_departs: f.autres_departs.value, frequence_semaines: f.frequence_semaines.value, date_depart: f.date_depart.value, active: true };
+      const regle = { nom: f.nom.value, jour: f.jour.value, ...lireBlocDeparts(f), frequence_semaines: f.frequence_semaines.value, date_depart: f.date_depart.value, active: true };
       if (f.rappel_jour) {
         Object.assign(regle, { rappel_actif: f.rappel_actif.checked, rappel_jour: f.rappel_jour.value, rappel_heure: f.rappel_heure.value,
           rappel_mail: f.rappel_mail.checked, rappel_whatsapp: f.rappel_whatsapp.checked, rappel_objet: f.rappel_objet.value, rappel_texte: f.rappel_texte.value });

@@ -249,13 +249,12 @@ test("Paramètres : nom de l'association (onglet du navigateur, bandeau, appli i
   assert.match(html, /<label>Nom de l'association[^<]*<\/label><input name="nom_appli" value="Sorties VTT"/);
 });
 
-test("écran d'une récurrence : heure et point de rendez-vous du premier départ, puis les autres départs (un par ligne)", () => {
+test("écran d'une récurrence : bloc Départs (une ligne heure + lieu par départ) ; la liste résume les départs", () => {
   const d = donneesAdmin();
   const r = d.regles.find((x) => x.nom === 'Samedi matin');
   r.autres_departs = '09:30 Parking gare';
   const html = renderAdmin(d, 'recurrences', { regleEditee: r.id });
-  assert.match(html, /<label>Heure du premier départ<\/label>/);
-  assert.match(html, /<label>Point de rendez-vous du premier départ<\/label>/);
-  assert.match(html, /<label for="autres_departs">Autres points de départ \(un par ligne : heure puis lieu, ex\. « 09:30 Parking gare »\)<\/label><textarea id="autres_departs" name="autres_departs"[^>]*>09:30 Parking gare<\/textarea>/);
+  assert.match(html, /<div class="bloc-departs">/);
+  assert.match(html, /name="autre_heure" type="time" value="09:30"[^>]*><input name="autre_lieu" value="Parking gare"/);
   assert.match(renderAdmin(d, 'recurrences'), /09:00 PDL · 09:30 Parking gare/);
 });
