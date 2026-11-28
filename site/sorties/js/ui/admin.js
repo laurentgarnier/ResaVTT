@@ -6,7 +6,7 @@ import { aujourdhuiLocal } from '../logique/dates.js';
 import { MODELES_DEFAUT, REPERES, SENS_REPERES } from '../logique/modeles.js';
 
 const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-const ONGLETS_ADMIN = [['parametres', 'Paramètres'], ['recurrences', 'Récurrences'], ['rappels', 'Rappels'], ['messages', 'Messages'], ['fermetures', 'Fermetures'], ['stats', 'Statistiques']];
+const ONGLETS_ADMIN = [['parametres', 'Paramètres'], ['recurrences', 'Récurrences'], ['rappels', 'Rappels'], ['messages', 'Messages'], ['fermetures', 'Fermetures'], ['remorque', 'Remorque'], ['stats', 'Statistiques']];
 // Textes de l'onglet Messages : libellé et liste de repères (REPERES) de chacun.
 const LIBELLES_MODELES = {
   partage_whatsapp: ["Nouvelle sortie : message WhatsApp de l'adhérent", 'partage_whatsapp'],
@@ -131,6 +131,28 @@ function ongletRecurrences(d) {
 
 const lienRappel = (id) => `#/admin/rappels/${encodeURIComponent(id)}`;
 
+// Message WhatsApp des rappels : envoyé par mail à ces adresses, prêt à poster dans le groupe du club.
+function blocWhatsAppRappels(d) {
+  const p = d.parametres;
+  return `<form class="bloc" id="form-whatsapp">
+    <h3>Message WhatsApp des rappels</h3>
+    <label>Qui reçoit le message WhatsApp à poster (emails, séparés par des virgules)</label><input name="destinataires_whatsapp" value="${echapper(p.destinataires_whatsapp)}">
+    <label>Numéro WhatsApp à ouvrir directement (facultatif, sinon choix du groupe)</label><input name="whatsapp_numero" value="${echapper(p.whatsapp_numero)}">
+    <button class="btn p" type="submit" style="width:100%;margin-top:12px">Enregistrer</button>
+  </form>`;
+}
+
+function ongletRemorque(d) {
+  const p = d.parametres;
+  return `<form class="bloc" id="form-remorque-reglages">
+    <h3>Réservation de la remorque</h3>
+    <label class="case"><input type="checkbox" name="remorque_active" value="oui"${p.remorque_active === 'oui' ? ' checked' : ''}> Proposer la réservation de la remorque (bouton Remorque pour tous les adhérents)</label>
+    <label>Gestionnaires de la remorque : emails (fichier des adhérents), séparés par des virgules ; ils reçoivent les demandes et les valident</label><input name="remorque_gestionnaires" value="${echapper(p.remorque_gestionnaires)}">
+    <p class="meta">Décocher ferme la page pour tout le monde ; réservations, demandes et blocages sont gardés et réapparaissent à la réouverture.</p>
+    <button class="btn p" type="submit" style="width:100%;margin-top:12px">Enregistrer</button>
+  </form>`;
+}
+
 function ongletRappels(d) {
   const nomsRegles = (ids) => ids.map((id) => (d.regles.find((r) => r.id === id) || {}).nom).filter(Boolean).map(echapper).join(', ') || 'aucune récurrence';
   return `<a class="btn p nouvelle-regle" href="#/admin/rappels/nouveau">+ Nouveau rappel groupé</a>
@@ -140,7 +162,8 @@ function ongletRappels(d) {
       <div class="meta">${nomsRegles(g.regle_ids)}</div>
       <div class="actions"><a class="btn o" href="${echapper(lienRappel(g.id))}">✎ Modifier</a><button class="btn o" type="button" data-envoyer="G:${echapper(g.id)}">📨 Envoyer maintenant</button></div>
     </div>`).join('') : '<p class="mut">Aucun rappel groupé : chaque récurrence envoie son propre rappel.</p>'}
-    <p class="meta">Un rappel groupé annonce en un seul message les prochaines sorties de plusieurs récurrences, et remplace leurs rappels individuels. ${REPERES_RAPPEL}</p>`;
+    <p class="meta">Un rappel groupé annonce en un seul message les prochaines sorties de plusieurs récurrences, et remplace leurs rappels individuels. ${REPERES_RAPPEL}</p>
+    ${blocWhatsAppRappels(d)}`;
 }
 
 function ecranRappel(d, rappelEdite) {
@@ -202,14 +225,9 @@ function ongletParametres(d) {
     <div id="resultats-commune" class="meta">Coordonnées : ${echapper(p.commune_lat)}, ${echapper(p.commune_lon)}</div>
     ${c('point_rdv_defaut', 'Point de rendez-vous par défaut', 'maxlength="120"')}
     ${c('adresse_liste', 'Adresse de la liste de diffusion (Google Groupe)', 'type="email"')}
-    ${c('destinataires_whatsapp', 'Qui reçoit le message WhatsApp à poster (emails, séparés par des virgules)')}
-    ${c('whatsapp_numero', 'Numéro WhatsApp à ouvrir directement (facultatif, sinon choix du groupe)')}
     ${c('email_alertes', 'Email prévenu en cas d\'échec d\'envoi', 'type="email"')}
     ${c('url_appli', 'Adresse de l\'appli (lien des messages)', 'type="url"')}
     ${c('conservation_mois', 'Durée de conservation des sorties (mois) ; leurs chiffres restent dans les statistiques', 'type="number" min="1" max="36"')}
-    <h3>Remorque</h3>
-    <label class="case"><input type="checkbox" name="remorque_active" value="oui"${p.remorque_active === 'oui' ? ' checked' : ''}> Proposer la réservation de la remorque (bouton 🚚 Remorque dans le bandeau)</label>
-    ${c('remorque_gestionnaires', 'Gestionnaires de la remorque : emails (fichier des adhérents), séparés par des virgules ; ils reçoivent les demandes et les valident')}
     <button class="btn p" type="submit" style="width:100%;margin-top:12px">Enregistrer les paramètres</button>
   </form>`;
 }
@@ -270,7 +288,7 @@ function ongletStats(s) {
 export function renderAdmin(d, onglet, { regleEditee, rappelEdite } = {}) {
   if (onglet === 'recurrences' && regleEditee) return `<section class="admin">${ecranRegle(d, regleEditee)}</section>`;
   if (onglet === 'rappels' && rappelEdite) return `<section class="admin">${ecranRappel(d, rappelEdite)}</section>`;
-  const contenu = { recurrences: () => ongletRecurrences(d), fermetures: () => ongletFermetures(d), rappels: () => ongletRappels(d), parametres: () => ongletParametres(d), messages: () => ongletMessages(d), stats: () => ongletStats(d) + renderStatsRemorque(d.remorque) }[onglet] || (() => ongletParametres(d));
+  const contenu = { recurrences: () => ongletRecurrences(d), fermetures: () => ongletFermetures(d), remorque: () => ongletRemorque(d), rappels: () => ongletRappels(d), parametres: () => ongletParametres(d), messages: () => ongletMessages(d), stats: () => ongletStats(d) + renderStatsRemorque(d.remorque) }[onglet] || (() => ongletParametres(d));
   return `<section class="admin">
     <a class="retour" href="#/">‹ Calendrier</a>
     <h1 style="font-size:20px;margin:0">⚙ Administration</h1>
@@ -394,9 +412,14 @@ export function brancherAdmin(racine, actions, d, reafficher) {
       enregistrer({ fermetures: d.fermetures.concat([fermeture]) }, 'Période fermée : les adhérents seront prévenus.');
     }
     if (f.id === 'form-parametres') {
-      const parametres = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v)]));
-      parametres.remorque_active = f.remorque_active.checked ? 'oui' : 'non'; // case décochée : absente du formulaire
-      enregistrer({ parametres }, 'Paramètres enregistrés.');
+      enregistrer({ parametres: Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v)])) }, 'Paramètres enregistrés.');
+    }
+    if (f.id === 'form-whatsapp') {
+      enregistrer({ parametres: { destinataires_whatsapp: f.destinataires_whatsapp.value, whatsapp_numero: f.whatsapp_numero.value } }, 'Réglages WhatsApp enregistrés.');
+    }
+    if (f.id === 'form-remorque-reglages') {
+      // Case décochée : absente du formulaire, d'où « non » explicite.
+      enregistrer({ parametres: { remorque_active: f.remorque_active.checked ? 'oui' : 'non', remorque_gestionnaires: f.remorque_gestionnaires.value } }, 'Réglages de la remorque enregistrés.');
     }
     if (f.id === 'form-modeles') {
       enregistrer({ modeles: Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v)])) }, 'Textes enregistrés.');

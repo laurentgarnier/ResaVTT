@@ -37,17 +37,37 @@ test('onglet fermetures : fermeture existante et formulaire', () => {
   assert.match(html, /name="motif"/);
 });
 
-test('onglet paramètres : numéro WhatsApp et URL de l\'appli', () => {
+test('onglet paramètres : URL de l\'appli et commune ; plus de WhatsApp ni de remorque (dans leurs onglets)', () => {
   const html = renderAdmin(donneesAdmin(), 'parametres');
-  assert.match(html, /name="whatsapp_numero" value="\+33611111111"/);
   assert.match(html, /name="url_appli"/);
   assert.match(html, /Rechercher/);
+  assert.doesNotMatch(html, /name="whatsapp_numero"|name="destinataires_whatsapp"/);
+  assert.doesNotMatch(html, /name="remorque_active"|name="remorque_gestionnaires"/);
 });
 
-test("onglets de l'administration dans l'ordre : Paramètres, Récurrences, Rappels, Messages, Fermetures, Statistiques", () => {
+test('onglet Rappels : qui reçoit le message WhatsApp à poster et le numéro WhatsApp, avec leur bouton d\'enregistrement', () => {
+  const html = renderAdmin(donneesAdmin(), 'rappels');
+  assert.match(html, /<form class="bloc" id="form-whatsapp">/);
+  assert.match(html, /name="destinataires_whatsapp"/);
+  assert.match(html, /name="whatsapp_numero" value="\+33611111111"/);
+  assert.match(html, /Enregistrer/);
+});
+
+test('onglet Remorque : case d\'ouverture et gestionnaires, dans leur propre formulaire', () => {
+  const d = donneesAdmin();
+  d.parametres.remorque_active = 'oui';
+  d.parametres.remorque_gestionnaires = 'a@example.org';
+  const html = renderAdmin(d, 'remorque');
+  assert.match(html, /class="on"[^>]*>Remorque/);
+  assert.match(html, /<form class="bloc" id="form-remorque-reglages">/);
+  assert.match(html, /<input type="checkbox" name="remorque_active" value="oui" checked>/);
+  assert.match(html, /name="remorque_gestionnaires" value="a@example\.org"/);
+});
+
+test("onglets de l'administration dans l'ordre : Paramètres, Récurrences, Rappels, Messages, Fermetures, Remorque, Statistiques", () => {
   const menu = renderAdmin(donneesAdmin(), 'parametres').match(/<nav class="menu-admin">(.*?)<\/nav>/s)[1];
   const titres = [...menu.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-  assert.deepEqual(titres, ['Paramètres', 'Récurrences', 'Rappels', 'Messages', 'Fermetures', 'Statistiques']);
+  assert.deepEqual(titres, ['Paramètres', 'Récurrences', 'Rappels', 'Messages', 'Fermetures', 'Remorque', 'Statistiques']);
 });
 
 test('onglet messages : chaque texte a son propre cadre, titré et relié à sa zone de saisie', () => {

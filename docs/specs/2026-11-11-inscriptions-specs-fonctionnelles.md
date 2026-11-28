@@ -229,7 +229,7 @@ La météo est celle de la demi-journée de la sortie, déjà connue du téléph
 
 ### 4.8 Page d'administration (administrateurs uniquement)
 
-Les onglets sont, dans cet ordre **[décidé]** : **Paramètres** (ouvert par défaut), **Récurrences**, **Rappels**, **Messages**, **Fermetures**, **Statistiques**.
+Les onglets sont, dans cet ordre **[décidé]** : **Paramètres** (ouvert par défaut), **Récurrences**, **Rappels**, **Messages**, **Fermetures**, **Remorque**, **Statistiques**. Depuis le 28/11/2026, les réglages du message WhatsApp des rappels (qui le reçoit pour le poster, numéro WhatsApp à ouvrir) sont dans l'onglet **Rappels**, et l'ouverture de la remorque et ses gestionnaires dans l'onglet **Remorque**, chacun avec son bouton « Enregistrer ».
 
 Dans l'onglet **Messages**, chaque texte réglable (partage d'une nouvelle sortie, annulation par l'adhérent, objet et texte du mail d'annulation automatique, message WhatsApp d'annulation automatique) a son propre cadre, avec un titre en gras au-dessus de sa zone de saisie et, en dessous, la liste complète de ses repères (`{{titre}}`, `{{date}}`, etc.) **[décidé]**.
 
@@ -308,7 +308,7 @@ Le rappel unique du jeudi est remplacé par des rappels réglés **par récurren
 - Si l'envoi échoue, les destinataires des alertes sont prévenus.
 
 ### 4.10 Réservation de la remorque **[décidé]**
-Le club prête sa remorque à vélos. L'administrateur ouvre ou ferme la page (Paramètres : case « Proposer la réservation de la remorque ») et désigne les gestionnaires par leur email.
+Le club prête sa remorque à vélos. L'administrateur ouvre ou ferme la page (onglet Remorque de l'administration : case « Proposer la réservation de la remorque ») et désigne les gestionnaires par leur email. Fermer la page la ferme pour tout le monde ; les données sont gardées.
 - **Bouton « 🚚 Remorque »** dans le bandeau quand la page est ouverte. Pour un gestionnaire, une pastille orange donne le nombre de demandes en attente.
 - **Calendrier** mois par mois, sans limite dans le temps, une ligne par semaine du lundi au dimanche. Couleurs (palette contrastée) : libre ; **demandée** orange ; **réservée** rouge ; **bloquée** gris foncé avec cadenas. Aujourd'hui est entouré. Toucher un jour pris affiche sa période (le nom du demandeur et le commentaire ne sont visibles que de lui et des gestionnaires) ; toucher deux jours libres prépare la demande (début puis fin).
 - **Demande** (du, au inclus, pour quoi faire) : refusée si elle chevauche une demande en attente, une réservation ou un blocage, ou si elle commence avant aujourd'hui. Les gestionnaires sont prévenus par email. « Mes demandes » liste les demandes et leur état ; une demande en attente ou une réservation à venir peut être annulée (gestionnaires prévenus).
