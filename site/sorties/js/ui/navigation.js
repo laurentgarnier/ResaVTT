@@ -31,7 +31,7 @@ export function destinationLienCourt(cal, code) {
 }
 
 // Présentation du calendrier : la même pour le logo (#/) et pour le retour depuis une sortie (#/jour/<date>) ;
-// date : le jour à montrer (frise et agenda : on y fait défiler ; grille : on y fait défiler ; jour : ce jour-là).
+// date : le jour à montrer (agenda : on y fait défiler ; grille : on y fait défiler ; jour : ce jour-là).
 export function vueDuCalendrier({ disposition, ecranLarge, date = null }) {
   if (disposition !== 'classique') return { vue: 'variante', date };
   return { vue: ecranLarge ? 'grille' : 'jour', date };

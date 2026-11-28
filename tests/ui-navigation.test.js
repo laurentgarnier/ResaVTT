@@ -50,7 +50,7 @@ test('lien court reçu (#/s/<code>) : mène à la fiche de la sortie du calendri
 
 test('logo (#/) et retour depuis une sortie (#/jour/<date>) : même présentation du calendrier, seul le jour visé change', async () => {
   const { vueDuCalendrier } = await import('../site/sorties/js/ui/navigation.js');
-  for (const disposition of ['agenda', 'frise', 'classique']) {
+  for (const disposition of ['agenda', 'classique']) {
     for (const ecranLarge of [true, false]) {
       assert.deepEqual(vueDuCalendrier({ disposition, ecranLarge, date: '2026-11-28' }).vue, vueDuCalendrier({ disposition, ecranLarge }).vue, `${disposition} ${ecranLarge}`);
     }

@@ -109,11 +109,11 @@ Sur téléphone, les cartes s'affichent les unes sous les autres et l'appli ouvr
 **Mises en page et thèmes à l'essai [décidé : à tester avant de choisir]**
 Un bouton **🎨** dans l'en-tête permet à chacun de choisir, pour son appareil uniquement, une mise en page du calendrier, un thème et un espacement. Le choix est mémorisé sur l'appareil. Par défaut, l'appli s'ouvre en mise en page **Agenda**, avec le thème **Club** (aux couleurs du logo) et l'espacement **Compact** **[décidé]** ; les autres restent au choix dans 🎨. Un choix déjà fait sur un appareil est gardé.
 - **Classique** : la grille des deux semaines (une carte par jour) ; sur téléphone, un jour à la fois avec les onglets de jours.
-- **Frise** (horizontale) : les 14 jours en colonnes côte à côte, qu'on fait glisser du doigt, avec un repère entre les deux semaines. L'appli s'ouvre sur aujourd'hui, ou sur le jour visé par un lien. Sur téléphone, une colonne occupe presque tout l'écran et laisse voir le bord du jour suivant. Chaque jour à venir propose la météo heure par heure, dépliée pour aujourd'hui et repliée pour les autres jours.
 - **Agenda** : une liste qui part d'aujourd'hui.
+- La mise en page **Frise** (jours côte à côte, à faire glisser) a été retirée le 28/11/2026, jugée peu pratique ; un appareil qui l'avait choisie passe en Agenda **[décidé]**.
   - En tête, **« Mes prochaines sorties »** : les sorties à venir où l'une des personnes du compte est inscrite, avec un accès direct.
   - Chaque sortie commence par **son heure**, en gros, suivie du titre, du lieu, des distances et des inscrits.
-  - Chaque jour donne sa météo résumée sur une ligne pour le matin et une pour l'après-midi. Comme en Frise, chaque jour à venir, avec ou sans sortie, propose aussi la météo **heure par heure** (« ⏱ Heure par heure »), dépliée pour aujourd'hui et à déplier pour les autres jours **[décidé]**.
+  - Chaque jour donne sa météo résumée sur une ligne pour le matin et une pour l'après-midi. Chaque jour à venir, avec ou sans sortie, propose aussi la météo **heure par heure** (« ⏱ Heure par heure »), dépliée pour aujourd'hui et à déplier pour les autres jours **[décidé]**.
   - Les jours sans sortie ont le même cadre que les autres jours, plus court : « Aucune sortie », « + Créer » et la météo du matin et de l'après-midi (utile pour décaler une sortie).
   - Les jours passés de la quinzaine sont repliés sous « Jours passés ».
 - **Thèmes** (pour toute l'appli) :
@@ -206,7 +206,7 @@ La météo est celle de la demi-journée de la sortie, déjà connue du téléph
   - un pictogramme et la température ;
   - la **quantité de pluie en mm** **[décidé]**, cumulée sur la plage, **en gras dès qu'elle dépasse 0 mm** **[décidé]** (partout où la pluie est affichée, heure par heure comprise) ;
   - le **vent en km/h** et son **orientation** **[décidé]** : le secteur d'où il vient (N, NE, E, SE, S, SO, O, NO) et une flèche dans le sens où il souffle. L'orientation retenue est celle de l'heure où le vent est le plus fort.
-- **Heure par heure :** la météo **heure par heure** (de 6 h à 21 h) : pictogramme, température, pluie en mm, vent en km/h et orientation. Dans toutes les mises en page (Classique sur PC et sur téléphone, Frise, Agenda), chaque jour à venir la propose à déplier (« ⏱ Heure par heure »), dépliée pour aujourd'hui **[décidé]**.
+- **Heure par heure :** la météo **heure par heure** (de 6 h à 21 h) : pictogramme, température, pluie en mm, vent en km/h et orientation. Dans toutes les mises en page (Classique sur PC et sur téléphone, Agenda), chaque jour à venir la propose à déplier (« ⏱ Heure par heure »), dépliée pour aujourd'hui **[décidé]**.
 - Au-delà de l'horizon de prévision fiable, l'appli affiche « Prévision indisponible ».
 - **Pas de météo pour les jours passés** **[décidé]**.
 

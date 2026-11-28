@@ -254,31 +254,6 @@ button.chip { cursor: pointer; font: inherit; font-size: 12.5px; }
 .choix button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--sur-acc); font-weight: 700; }
 .pastille-jour { background: var(--acc); color: var(--sur-acc); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
 
-/* ——— Mise en page « Frise » : les jours côte à côte ——— */
-.frise-entete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 800; font-size: 18px; margin: 4px 0 10px; }
-.frise {
-  display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-  padding: 2px 2px 14px; scrollbar-width: thin; scroll-padding-left: 2px;
-}
-.col-jour {
-  flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0;
-  background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--rayon) + 4px); padding: 12px; box-shadow: var(--ombre);
-}
-.col-jour.passe { opacity: .5; }
-.col-jour.aujourdhui { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc) inset, var(--ombre); }
-.col-tete { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; }
-.col-sorties { flex: 1; }
-.col-sorties .srow { flex-wrap: wrap; justify-content: flex-start; }
-.col-jour > .btn { width: 100%; margin-top: 10px; padding: 8px 10px; font-size: 13px; }
-.frise-separateur {
-  flex: 0 0 30px; align-self: stretch; display: flex; align-items: center; justify-content: center; border-left: 2px dashed var(--line);
-  color: var(--mut); font-weight: 700; font-size: 12px; letter-spacing: .04em;
-}
-.frise-separateur span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
-@media (max-width: 899px) {
-  .col-jour { flex-basis: 84vw; }
-  .frise-entete .petit { display: none; }
-}
 
 /* ——— Mise en page « Agenda » : liste à partir d'aujourd'hui ——— */
 .agenda { max-width: 720px; margin: 0 auto; }

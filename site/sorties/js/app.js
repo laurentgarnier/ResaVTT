@@ -4,7 +4,7 @@ import { appeler, lireJeton, enregistrerJeton, effacerJeton } from './api.js';
 import { echapper } from './logique/html.js';
 import { renderConnexion, brancherConnexion } from './ui/connexion.js';
 import { renderGrille, renderJour } from './ui/calendrier.js';
-import { renderFrise, renderAgenda } from './ui/calendrier-variantes.js';
+import { renderAgenda } from './ui/calendrier-variantes.js';
 import { messagePartageSortie, messageAnnulationSortie } from './logique/partage.js';
 import { lienWhatsApp } from './logique/modeles.js';
 import { surveillerMisesAJour } from './maj-appli.js';
@@ -218,16 +218,13 @@ function premierJourUtile() {
   return etat.cal.aujourdhui;
 }
 
-// Frise et agenda : un seul écran pour l'accueil et pour un jour donné, qu'on fait défiler jusqu'à ce jour.
+// Agenda : un seul écran pour l'accueil et pour un jour donné, qu'on fait défiler jusqu'à ce jour.
 function afficherVariante(racine, date, meteo) {
   const heuresDe = (d) => heuresDuJour(meteo.hourly, d);
-  racine.innerHTML = affichage.disposition === 'frise' ? renderFrise(etat.cal, meteo.parDate, heuresDe) : renderAgenda(etat.cal, meteo.parDate, heuresDe);
+  racine.innerHTML = renderAgenda(etat.cal, meteo.parDate, heuresDe);
   const cible = racine.querySelector(`#jour-${date}`);
   if (!cible) return;
-  if (affichage.disposition === 'frise') {
-    const frise = racine.querySelector('.frise');
-    frise.scrollLeft = cible.offsetLeft - frise.offsetLeft - 8;
-  } else if (date !== etat.cal.aujourdhui) {
+  if (date !== etat.cal.aujourdhui) {
     cible.scrollIntoView({ block: 'start' });
   }
 }
@@ -241,7 +238,7 @@ async function afficherCalendrier(racine, date = null) {
   else afficherJour(racine, date || premierJourUtile(), meteo);
   afficherEncartInstallation(racine);
   // L'encart d'installation, ajouté en tête, a décalé la page : on revient sur le jour visé.
-  if (date && date !== etat.cal.aujourdhui && v.vue !== 'jour' && affichage.disposition !== 'frise') {
+  if (date && date !== etat.cal.aujourdhui && v.vue !== 'jour') {
     const cible = racine.querySelector(`#jour-${date}, [data-date="${date}"]`);
     if (cible) cible.scrollIntoView({ block: 'start' });
   }
@@ -473,13 +470,9 @@ async function relireCalendrierALEcran() {
 
 async function reafficherSansBouger() {
   const y = window.scrollY;
-  const frise = vue().querySelector('.frise');
-  const x = frise ? frise.scrollLeft : null;
   const ouverts = [...vue().querySelectorAll('details')].map((d) => d.open);
   await routerSansAttente();
   vue().querySelectorAll('details').forEach((d, i) => { if (i < ouverts.length) d.open = ouverts[i]; });
-  const friseNeuve = vue().querySelector('.frise');
-  if (friseNeuve && x !== null) friseNeuve.scrollLeft = x;
   window.scrollTo(0, y);
 }
 
