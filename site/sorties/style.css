@@ -541,3 +541,6 @@ h1.titre-icone { display: flex; }
 .ligne-depart input { margin: 0; min-width: 0; }
 .retirer-depart { height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--mut); font-size: 15px; cursor: pointer; }
 .ajouter-depart { display: block; width: 100%; padding: 9px; border-radius: 9px; border: 1px dashed var(--acc); background: transparent; color: var(--acc-txt); font: inherit; font-weight: 700; cursor: pointer; }
+.ligne-titre { display: grid; grid-template-columns: minmax(0, 1fr) 38px; gap: 6px; align-items: center; margin-bottom: 6px; }
+.ligne-titre input { margin: 0; min-width: 0; }
+.bloc-titres .bloc-departs-titre b { font-size: 14px; }

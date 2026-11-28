@@ -235,11 +235,12 @@ Dans l'onglet **Messages**, chaque texte réglable (partage d'une nouvelle sorti
 
 **Sorties récurrentes** **[décidé]**
 - Créer, modifier, suspendre ou supprimer une **règle récurrente**. Une règle comprend :
+  - son **nom** (« Nom de la récurrence », par exemple « Samedi matin ») ;
   - le jour de la semaine et l'heure de rendez-vous ;
   - le point de rendez-vous ;
   - éventuellement d'**autres points de départ**, chacun avec son heure (voir ci-dessous) ;
   - la **fréquence** : toutes les semaines, toutes les 2 semaines, etc., avec une date de départ ;
-  - la **liste des sorties générées**, chacune avec son titre et éventuellement un kilométrage, un dénivelé, une description ou une trace par défaut.
+  - la **liste des sorties générées**, chacune avec son titre et éventuellement un kilométrage, un dénivelé, une description ou une trace par défaut. Dans l'écran de la récurrence, « Sorties créées » : une ligne par sortie, « + Ajouter une sortie », ✕ pour retirer (pas la première) ; leur nom est celui que les adhérents voient dans l'agenda.
 - Règles initiales **[décidé]**, chacune avec **un seul créneau** (une sortie générée) et le rendez-vous à **PDL**, le point de rendez-vous du club :
   - **Samedi matin**, 9 h, chaque semaine ;
   - **Samedi après-midi**, 14 h, chaque semaine ;

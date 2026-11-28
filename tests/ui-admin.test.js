@@ -111,7 +111,11 @@ test("écran d'édition d'une récurrence : seulement son formulaire rempli, ret
   assert.match(html, new RegExp(`data-id="${r.id}"`));
   assert.match(html, /✎ Modifier « Samedi matin »/);
   assert.match(html, /name="nom" value="Samedi matin"/);
-  assert.match(html, />Samedi matin<\/textarea>/);
+  assert.match(html, /<label>Nom de la récurrence<\/label><input name="nom"/);
+  assert.match(html, /Sorties créées : leur nom est celui que les adhérents voient dans l'agenda/);
+  assert.match(html, /<div class="ligne-titre"><input name="titre_sortie" value="Samedi matin" maxlength="80" required aria-label="Sortie 1"><span><\/span><\/div>/);
+  assert.match(html, /<button type="button" class="ajouter-depart" data-action="ajouter-titre">\+ Ajouter une sortie<\/button>/);
+  assert.doesNotMatch(html, /name="titres"/);
   assert.match(html, /href="#\/admin\/recurrences"[^>]*>‹ Récurrences/);
   assert.doesNotMatch(html, /Dimanche matin/);
   assert.doesNotMatch(html, /class="menu-admin"/);
@@ -257,4 +261,14 @@ test("écran d'une récurrence : bloc Départs (une ligne heure + lieu par dépa
   assert.match(html, /<div class="bloc-departs">/);
   assert.match(html, /name="autre_heure" type="time" value="09:30"[^>]*><input name="autre_lieu" value="Parking gare"/);
   assert.match(renderAdmin(d, 'recurrences'), /09:00 PDL · 09:30 Parking gare/);
+});
+
+test("écran d'une récurrence à plusieurs sorties : une ligne par sortie, ✕ sauf sur la première", () => {
+  const d = donneesAdmin();
+  const r = d.regles.find((x) => x.nom === 'Samedi matin');
+  d.regle_sorties = d.regle_sorties.filter((x) => x.regle_id !== r.id).concat([
+    { regle_id: r.id, ordre: '1', titre: 'Groupe cool' }, { regle_id: r.id, ordre: '2', titre: 'Groupe sportif' }]);
+  const html = renderAdmin(d, 'recurrences', { regleEditee: r.id });
+  assert.equal((html.match(/class="ligne-titre"/g) || []).length, 2);
+  assert.match(html, /value="Groupe sportif" maxlength="80" aria-label="Sortie 2"><button type="button" class="retirer-depart" data-action="retirer-titre"/);
 });

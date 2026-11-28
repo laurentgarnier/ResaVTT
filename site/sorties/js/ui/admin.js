@@ -89,15 +89,14 @@ function formulaireRegle(regle, sorties, d = {}) {
   const r = regle || { nom: '', jour: '1', heure: '18:30', point_rdv: '', frequence_semaines: '1', date_depart: aujourdhuiLocal(), active: true };
   return `<form class="bloc" id="form-regle" data-id="${echapper(regle ? regle.id : '')}">
     <h3>${regle ? `✎ Modifier « ${echapper(regle.nom)} »` : '+ Nouvelle récurrence'}</h3>
-    <label>Nom</label><input name="nom" value="${echapper(r.nom)}" required maxlength="60" placeholder="Mardi soir">
+    <label>Nom de la récurrence</label><input name="nom" value="${echapper(r.nom)}" required maxlength="60" placeholder="Mardi soir">
     <label>Jour</label><select name="jour">${optionsJours(r.jour)}</select>
     ${renderBlocDeparts(departsDe(r))}
     <div class="ligne2">
       <div><label>Fréquence</label><select name="frequence_semaines">${[1, 2, 3, 4].map((n) => `<option value="${n}"${String(n) === String(r.frequence_semaines) ? ' selected' : ''}>${frequence(n)}</option>`).join('')}</select></div>
       <div><label>À partir du</label><input name="date_depart" type="date" value="${echapper(r.date_depart)}" required></div>
     </div>
-    <label>Sorties créées (une par ligne, par exemple les groupes de niveau)</label>
-    <textarea name="titres" required>${echapper(sorties.map((s) => s.titre).join('\n'))}</textarea>
+    ${blocTitresSorties(sorties.map((s) => s.titre))}
     ${sectionRappel(d, regle)}
     <div class="actions"><button class="btn p" type="submit">Enregistrer</button><a class="btn o" href="#/admin/recurrences">Annuler</a></div>
   </form>`;
@@ -318,6 +317,26 @@ export function brancherCode(racine, actions, rafraichirEcran) {
   });
 }
 
+// Sorties créées par une récurrence (par exemple les groupes de niveau) : une ligne par sortie, « + Ajouter une
+// sortie », ✕ sauf sur la première. Leur nom est le titre que les adhérents voient dans l'agenda.
+function ligneTitre(titre, i) {
+  const n = i + 1;
+  return i === 0
+    ? `<div class="ligne-titre"><input name="titre_sortie" value="${echapper(titre)}" maxlength="80" required aria-label="Sortie ${n}"><span></span></div>`
+    : `<div class="ligne-titre"><input name="titre_sortie" value="${echapper(titre)}" maxlength="80" aria-label="Sortie ${n}"><button type="button" class="retirer-depart" data-action="retirer-titre" title="Retirer cette sortie" aria-label="Retirer cette sortie">✕</button></div>`;
+}
+
+function blocTitresSorties(titres) {
+  const liste = titres.length ? titres : [''];
+  return `<div class="bloc-departs bloc-titres">
+    <div class="bloc-departs-titre"><b>Sorties créées : leur nom est celui que les adhérents voient dans l'agenda</b></div>
+    <div class="lignes-titres">${liste.map(ligneTitre).join('')}</div>
+    <button type="button" class="ajouter-depart" data-action="ajouter-titre">+ Ajouter une sortie</button>
+  </div>`;
+}
+
+const titresSaisis = (f) => [...f.querySelectorAll('[name="titre_sortie"]')].map((x) => x.value.trim()).filter(Boolean).join('\n');
+
 function titresVersSorties(regleId, texte, existantes) {
   return texte.split('\n').map((t) => t.trim()).filter(Boolean).map((titre, i) => {
     const avant = existantes.find((s) => s.titre === titre) || {};
@@ -327,6 +346,14 @@ function titresVersSorties(regleId, texte, existantes) {
 
 export function brancherAdmin(racine, actions, d, reafficher) {
   brancherBlocDeparts(racine); // écran d'une récurrence : ajouter ou retirer un départ
+  racine.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-action="ajouter-titre"], [data-action="retirer-titre"]');
+    if (!b) return;
+    if (b.dataset.action === 'retirer-titre') { b.closest('.ligne-titre').remove(); return; }
+    const lignes = b.closest('.bloc-titres').querySelector('.lignes-titres');
+    lignes.insertAdjacentHTML('beforeend', ligneTitre('', lignes.children.length));
+    lignes.lastElementChild.querySelector('input').focus();
+  });
   // retour : écran à rouvrir après l'enregistrement (la liste, après l'écran d'une récurrence).
   const enregistrer = async (donnees, message, retour) => {
     try {
@@ -394,9 +421,9 @@ export function brancherAdmin(racine, actions, d, reafficher) {
       if (id) {
         const regles = d.regles.map((r) => (r.id === id ? { ...r, ...regle, active: r.active } : r));
         const autres = d.regle_sorties.filter((s) => s.regle_id !== id);
-        enregistrer({ regles, regle_sorties: autres.concat(titresVersSorties(id, f.titres.value, d.regle_sorties.filter((s) => s.regle_id === id))) }, 'Récurrence modifiée.', '#/admin/recurrences');
+        enregistrer({ regles, regle_sorties: autres.concat(titresVersSorties(id, titresSaisis(f), d.regle_sorties.filter((s) => s.regle_id === id))) }, 'Récurrence modifiée.', '#/admin/recurrences');
       } else {
-        enregistrer({ regles: d.regles.concat([regle]), regle_sorties: d.regle_sorties.concat(titresVersSorties('__nouvelle_0', f.titres.value, [])) }, 'Récurrence créée.', '#/admin/recurrences');
+        enregistrer({ regles: d.regles.concat([regle]), regle_sorties: d.regle_sorties.concat(titresVersSorties('__nouvelle_0', titresSaisis(f), [])) }, 'Récurrence créée.', '#/admin/recurrences');
       }
     }
     if (f.id === 'form-rappel') {
